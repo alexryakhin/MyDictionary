@@ -25,8 +25,9 @@ LANGS = [
     ("fr", "Français", False), ("hr", "Hrvatski", False), ("ja", "日本語", False), ("ko", "한국어", False),
     ("ru", "Русский", False), ("uk", "Українська", False),
 ]
-# Languages with their own section pictures (images/site/<lang>/); the rest use the English ones.
-OWN_IMAGES = {"ar", "de", "es", "fr", "ja", "ko", "ru", "uk"}
+# Every language has its own 7.0 captures, so its own section pictures (images/site/<lang>/).
+OWN_IMAGES = {"ar", "de", "es", "fr", "hr", "ja", "ko", "ru", "uk"}
+LOCAL_PICTURES = ("hero", "capture", "definitions", "games", "progress", "pip")
 PAGES = {"index": "", "privacy-policy": "privacy-policy.html", "terms-of-use": "terms-of-use.html", "legal": "legal.html"}
 
 
@@ -54,8 +55,8 @@ def head(lang, page, title, description, rtl, extra=""):
 {alternates}
     <link rel="alternate" hreflang="x-default" href="{ORIGIN}{url('en', page)}">
     <meta name="color-scheme" content="light dark">
-    <meta name="theme-color" content="#F8F3E8" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#101A13" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#F6F1E7" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#101412" media="(prefers-color-scheme: dark)">
     <meta name="apple-itunes-app" content="app-id=1588418793">
     <link rel="icon" href="/favicon/favicon.ico" sizes="any">
     <link rel="icon" type="image/svg+xml" href="/favicon/favicon.svg">
@@ -137,12 +138,18 @@ def footer(lang, t):
 """
 
 
+def picture_folder(lang, name):
+    """The language's own picture folder, or English when that language's picture isn't built yet."""
+    own = lang in OWN_IMAGES and name in LOCAL_PICTURES and (SITE / "images" / "site" / lang / f"{name}.webp").exists()
+    return f"{lang}/" if own else ""
+
+
 def picture(lang, name, alt, size, eager=False):
-    folder = f"{lang}/" if lang in OWN_IMAGES and name in ("hero", "capture", "definitions", "games") else ""
+    folder = picture_folder(lang, name)
     w2 = size[0] * 2
     attrs = 'fetchpriority="high"' if eager else 'loading="lazy"'
     cls = "" if eager else ' class="reveal"'
-    sizes = "(min-width: 900px) 600px, 92vw" if name == "mac" else "(min-width: 900px) 520px, 92vw"
+    sizes = "(min-width: 900px) 540px, 92vw"
     src = f"/images/site/{folder}{name}"
     return (f'<img{cls} src="{src}.webp" srcset="{src}.webp {size[0]}w, {src}@2x.webp {w2}w" sizes="{sizes}" '
             f'width="{size[0]}" height="{size[1]}" alt="{html.escape(alt)}" {attrs}>')
@@ -150,15 +157,15 @@ def picture(lang, name, alt, size, eager=False):
 
 def image_size(lang, name):
     from PIL import Image
-    folder = f"{lang}/" if lang in OWN_IMAGES and name in ("hero", "capture", "definitions", "games") else ""
+    folder = picture_folder(lang, name)
     return Image.open(SITE / "images" / "site" / f"{folder}{name}.webp").size
 
 
-def feature(lang, t, key, name, flip=False, bullets=3, anchor=""):
+def feature(lang, t, key, name, flip=False, bullets=3, anchor="", ground=""):
     items = "".join(f"\n                        <li>{html.escape(t[f'{key}_{i}'])}</li>" for i in range(1, bullets + 1))
     lst = f"\n                    <ul>{items}\n                    </ul>" if bullets else ""
     return f"""
-        <section class="section feature{' flip' if flip else ''}"{f' id="{anchor}"' if anchor else ''}>
+        <section class="section feature{' flip' if flip else ''}{f' ground-{ground}' if ground else ''}"{f' id="{anchor}"' if anchor else ''}>
             <div class="wrap">
                 <div class="copy reveal">
                     <p class="eyebrow">{t[f'{key}_eyebrow']}</p>
@@ -171,11 +178,23 @@ def feature(lang, t, key, name, flip=False, bullets=3, anchor=""):
 """
 
 
-def badges(t, lazy=False):
+BADGE_HEIGHT = 52
+
+
+def badge(lang, store, label, lazy):
+    """Apple's official localized badge, unaltered: the black lockup, the white one in dark mode."""
+    src = f"/images/badges/{lang}/{store}"
+    vb = re.search(r'viewBox="0 0 ([\d.]+) ([\d.]+)"', (SITE / "images" / "badges" / lang / f"{store}-black.svg").read_text())
+    width = round(BADGE_HEIGHT * float(vb.group(1)) / float(vb.group(2)))
     la = ' loading="lazy"' if lazy else ""
+    return (f'<a href="{APP}"><picture><source srcset="{src}-white.svg" media="(prefers-color-scheme: dark)">'
+            f'<img src="{src}-black.svg" alt="{html.escape(label)}" width="{width}" height="{BADGE_HEIGHT}"{la}></picture></a>')
+
+
+def badges(lang, t, lazy=False):
     return f"""<div class="badges">
-                        <a href="{APP}" aria-label="{html.escape(t['badge_ios'])}"><img src="/images/download-on-the-app-store.svg" alt="{html.escape(t['badge_ios'])}" width="117" height="30"{la}></a>
-                        <a href="{APP}" aria-label="{html.escape(t['badge_mac'])}"><img src="/images/download-for-macos.svg" alt="{html.escape(t['badge_mac'])}" width="163" height="30"{la}></a>
+                        {badge(lang, "app-store", t['badge_ios'], lazy)}
+                        {badge(lang, "mac-app-store", t['badge_mac'], lazy)}
                     </div>"""
 
 
@@ -195,7 +214,7 @@ def home(lang, rtl, t):
               "aggregateRating": {"@type": "AggregateRating", "ratingValue": "4.8", "ratingCount": "101"}}
     ld_faq = {"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": lang, "mainEntity": [
         {"@type": "Question", "name": t[f"faq_{k}_q"], "acceptedAnswer": {"@type": "Answer", "text": t[f"faq_{k}_a"]}} for k, _ in faq]}
-    hero_src = f"/images/site/{lang + '/' if lang in OWN_IMAGES else ''}hero"
+    hero_src = f"/images/site/{picture_folder(lang, 'hero')}hero"
     extra = f"""    <meta name="robots" content="index,follow,max-image-preview:large">
     <meta property="og:type" content="website">
     <meta property="og:url" content="{ORIGIN}{url(lang, 'index')}">
@@ -213,6 +232,11 @@ def home(lang, rtl, t):
                     <summary>{html.escape(t[f'faq_{k}_q'])}</summary>
                     <p>{html.escape(t[f'faq_{k}_a'])}{f' <a href="{url(lang, "privacy-policy")}">{t["privacy_link"]}</a>' if k == 'data' else ''}</p>
                 </details>""" for k, _ in faq)
+    magnifier = ('<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8B8072" stroke-width="2.6" '
+                 'stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>')
+    searches = "".join(f"""
+                    <div class="search">{magnifier}madrugar {html.escape(t['pain_query'])}<small>{html.escape(t[f'pain_day{i}'])}</small></div>"""
+                       for i in (1, 2, 3))
     quotes = "".join(f"""
                     <figure class="quote reveal" lang="en" dir="ltr">
                         <span class="stars" aria-label="5 ★">★★★★★</span>
@@ -226,22 +250,30 @@ def home(lang, rtl, t):
                 <div>
                     <h1 class="display">{boxed(t['hero_title'])}</h1>
                     <p class="lede">{html.escape(t['hero_lede'])}</p>
-                    {badges(t)}
+                    {badges(lang, t)}
                     <p class="rating"><span class="stars" aria-hidden="true">★★★★★</span><span>{t['rating']}</span></p>
                 </div>
                 {picture(lang, 'hero', t['hero_alt'], image_size(lang, 'hero'), eager=True)}
             </div>
         </section>
-{feature(lang, t, 'capture', 'capture', anchor='features')}{feature(lang, t, 'define', 'definitions', flip=True)}{feature(lang, t, 'games', 'games')}{feature(lang, t, 'grow', 'progress', flip=True, bullets=0)}
-        <section class="section band" id="mac">
+
+        <section class="section pain ground-night">
             <div class="wrap">
                 <div class="reveal">
-                    <p class="eyebrow">{t['mac_eyebrow']}</p>
-                    <h2>{boxed(t['mac_title'])}</h2>
-                    <p class="lede">{html.escape(t['mac_text'])}</p>
-                    <a class="text-link" href="/docs/mcp/">{t['mac_link']}</a>
+                    <h2>{boxed(t['pain_title'])}</h2>
+                    <p class="lede">{html.escape(t['pain_text'])}</p>
                 </div>
-                {picture(lang, 'mac', t['mac_alt'], image_size(lang, 'mac'))}
+                <div class="searches reveal" aria-hidden="true">{searches}
+                </div>
+            </div>
+        </section>
+{feature(lang, t, 'capture', 'capture', anchor='features')}{feature(lang, t, 'define', 'definitions', flip=True, ground='dots')}{feature(lang, t, 'games', 'games')}{feature(lang, t, 'grow', 'progress', flip=True, bullets=0, ground='green')}{feature(lang, t, 'pip', 'pip', bullets=0, ground='night')}
+        <section class="section band ground-2" id="mac">
+            <div class="wrap reveal">
+                <p class="eyebrow">{t['mac_eyebrow']}</p>
+                <h2>{boxed(t['mac_title'])}</h2>
+                <p class="lede">{html.escape(t['mac_text'])}</p>
+                <a class="text-link" href="/docs/mcp/">{t['mac_link']}</a>
             </div>
         </section>
 
@@ -256,18 +288,18 @@ def home(lang, rtl, t):
             </div>
         </section>
 
-        <section class="section" id="faq">
+        <section class="section ground-2" id="faq">
             <div class="wrap faq">
                 <h2>{t['faq_title']}</h2>{faq_html}
             </div>
         </section>
 
-        <section class="section cta">
+        <section class="section cta ground-green">
             <div class="wrap">
                 <img class="duck" src="/images/site/duck.webp" alt="" width="150" height="232" loading="lazy">
                 <h2>{boxed(t['cta_title'])}</h2>
                 <p class="lede" style="margin-left:auto;margin-right:auto">{html.escape(t['cta_text'])}</p>
-                {badges(t, lazy=True)}
+                {badges(lang, t, lazy=True)}
             </div>
         </section>
     </main>
