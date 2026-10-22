@@ -49,6 +49,17 @@ python3 scripts/build_images.py            # English and every language
 python3 scripts/build_images.py ja ko      # just these
 ```
 
+## Icons
+
+`favicon/`, `favicon.ico` and the `apple-touch-icon*.png` files are made from the app icon's Icon Composer
+exports kept in the app repo (`docs/aso/icon/MyDictionaryIcon-iOS-Default.png` and `-Dark.png`; export
+them again from `Shared/MyDictionaryIcon.icon` when the icon changes). Tab icons keep the rounded shape and
+switch to Dark in dark mode; home-screen icons are full-bleed squares.
+
+```bash
+python3 scripts/build_icons.py
+```
+
 ## Facts on the page
 
 The rating (4.8, 101 ratings) and the three review quotes are real (App Store Connect / App Store,
