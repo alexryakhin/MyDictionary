@@ -3,69 +3,148 @@
             <div class="legal-header">
                 <div class="legal-logo">My Dictionary</div>
                 <div class="legal-subtitle">Politika privatnosti</div>
-                <div class="legal-date">Zadnje ažuriranje: ožujak 2026.</div>
+                <div class="legal-date">Zadnje ažuriranje: listopad 2026.</div>
             </div>
 
             <div class="legal-section">
                 <h2>Ukratko</h2>
                 <ul>
-                    <li>Ne prikupljamo vaše riječi, podatke računa ni napredak u učenju.</li>
-                    <li>Prikupljamo samo anonimnu analitiku i povijest kupnje (za provjeru pretplate).</li>
-                    <li>Ne prodajemo vaše podatke i ne prikazujemo oglase.</li>
-                    <li>Vaš rječnik i napredak ostaju na vašem uređaju (ili u vašoj sinkronizaciji, ako aplikacija to podržava).</li>
+                    <li>Vaš rječnik nalazi se na vašem uređaju i sinkronizira se putem vašeg iCloud-a. Za korištenje aplikacije ne treba vam račun.</li>
+                    <li>Ako se prijavite, pohranjujemo vaš profil i ono što odlučite staviti na naše poslužitelje (zajednički rječnici, neobvezna sigurnosna kopija).</li>
+                    <li>AI značajke šalju ono što upišete, izgovorite ili skenirate našoj AI usluzi, a zatim tvrtki OpenAI. Prije prvog AI zahtjeva tražimo vaše dopuštenje, a možete ga povući u Postavkama. Aplikaciju možete koristiti i bez AI-ja.</li>
+                    <li>Ne prodajemo vaše podatke, ne prikazujemo oglase, ne pratimo vas kroz druge aplikacije ili web-stranice i ne surađujemo s posrednicima podataka.</li>
+                    <li>Račun i podatke na poslužitelju možete izbrisati u aplikaciji: Postavke → Profil → Izbriši račun.</li>
                 </ul>
             </div>
 
             <div class="legal-section">
-                <h2>Što prikupljamo</h2>
+                <h2>Tko smo mi</h2>
+                <p>My Dictionary izrađuje Aleksandr Riakhin, neovisni programer. Mi smo voditelj obrade osobnih podataka opisanih ovdje. Kontakt: <a href="mailto:hello@mydictionary.org">hello@mydictionary.org</a>.</p>
+            </div>
+
+            <div class="legal-section">
+                <h2>Što ostaje na vašem uređaju i u vašem iCloud-u</h2>
                 <ul>
-                    <li><strong>Anonimna analitika:</strong> obrasci korištenja, inačica aplikacije, tip uređaja, inačica OS-a, izvještaji o padovima - bez osobnih identifikatora.</li>
-                    <li><strong>Povijest kupnje:</strong> status pretplate i računi putem App Storea kako bismo potvrdili vaš pristup plaćenim značajkama.</li>
+                    <li>Vaše riječi, definicije, bilješke, oznake, rezultati vježbanja i postavke pohranjeni su na vašem uređaju.</li>
+                    <li>Sinkroniziraju se među vašim uređajima putem Apple iCloud-a (CloudKit), u vašem vlastitom iCloud računu. Te podatke ne možemo čitati; za njih vrijede Appleovi uvjeti i politika privatnosti.</li>
+                    <li>Fotografije koje odaberete ili snimite za prepoznavanje teksta ili slike riječi ostaju na vašem uređaju, osim ako koristite značajku koja navodi da ih šalje (vidi AI značajke).</li>
                 </ul>
             </div>
 
             <div class="legal-section">
-                <h2>Što ne prikupljamo</h2>
+                <h2>Što pohranjujemo na našim poslužiteljima</h2>
+                <p>Samo ako se prijavite (putem Applea ili Googlea) ili koristite značajku kojoj treba poslužitelj:</p>
                 <ul>
-                    <li>Vaše rječi iz rječnika niti sadržaj rječnika</li>
-                    <li>Podatke računa (e-mail, ime, vjerodajnice)</li>
-                    <li>Napredak u učenju niti podatke o učenju</li>
-                    <li>Bilo koji sadržaj koji stvorite u aplikaciji</li>
+                    <li><strong>Račun i profil:</strong> vaš identifikator za prijavu, adresa e-pošte, ime i nadimak, pohranjeni u Firebase Authentication i Firestore (Google).</li>
+                    <li><strong>Zajednički rječnici:</strong> riječi i bilješke u rječnicima koje dijelite, njihovi suradnici (e-pošta, nadimak) te oznake sviđanja ili težine. Svi koje pozovete mogu vidjeti taj sadržaj.</li>
+                    <li><strong>Neobvezna sigurnosna kopija:</strong> ako dodirnete „Učitaj sigurnosnu kopiju”, kopija vaših riječi pohranjuje se u Firestore pod vašim računom. Zamjenjuje se pri svakom učitavanju i uklanja kad izbrišete račun.</li>
+                    <li><strong>Push obavijesti:</strong> ako ih dopustite, token za obavijesti vašeg uređaja (Firebase Cloud Messaging).</li>
+                    <li><strong>AI razgovor:</strong> vaš razgovor s Pipom čuva se na našoj AI usluzi kako bi se mogao nastaviti na vašim uređajima. Automatski se briše otprilike 30 dana nakon posljednje poruke, kad očistite razgovor ili kad izbrišete račun. Tamo se čuvaju i kratkotrajni podaci AI sesije (oko 30 minuta), stanje vaših AI kredita i brojači korištenja.</li>
+                    <li><strong>Glasovi:</strong> zvuk generiran za premium glasove sprema se u predmemoriju na našim poslužiteljima i može se ponovno upotrijebiti za druge korisnike koji zatraže isti tekst i glas. Predmemorija nije povezana s vama.</li>
+                    <li><strong>Predmemorija riječi:</strong> definicije generirane za riječ mogu se spremati u predmemoriju do 90 dana i ponovno koristiti, bez ikakve veze s vama.</li>
                 </ul>
             </div>
 
             <div class="legal-section">
-                <h2>Što ne činimo</h2>
+                <h2>AI značajke</h2>
+                <p>AI definicije, Pip razgovor, skeniranje, zbirke, kvizove, oblike riječi i slične značajke obrađuje naša AI usluga (smještena kod Cloudflarea), koja zahtjev šalje tvrtki OpenAI. Što šaljemo ovisi o značajki:</p>
                 <ul>
-                    <li>Ne prodajemo niti ne iznajmljujemo vaše podatke.</li>
-                    <li>Ne dijelimo vaše podatke s trećim stranama osim za anonimnu analitiku i provjeru pretplate (v. dolje).</li>
+                    <li>riječi, izraze, definicije i bilješke koje upišete ili o kojima pitate;</li>
+                    <li>vaše poruke Pipu i kontekst rječnika koji Pipu treba za odgovor (na primjer riječi iz vašeg rječnika);</li>
+                    <li>fotografije koje skenirate ili iz njih prepoznati tekst, kad koristite skeniranje uz AI;</li>
+                    <li>zahtjeve za zbirke riječi i vaše jezične postavke.</li>
+                </ul>
+                <p>Prije prvog AI zahtjeva tražimo vaše dopuštenje, a možete ga povući bilo kada u Postavkama. Bez njega su AI značajke isključene, a sve ostalo radi. Neki se zahtjevi provjeravaju OpenAI-jevom uslugom moderiranja.</p>
+                <p>OpenAI obrađuje te podatke kako bi dao odgovor. Prema uvjetima svojeg API-ja, OpenAI prema zadanim postavkama ne koristi podatke iz API-ja za treniranje svojih modela, a zahtjeve i odgovore može čuvati ograničeno razdoblje (trenutno do 30 dana) radi pružanja usluge i otkrivanja zlouporaba. OpenAI-ju vas predstavljamo samo tehničkim korisničkim identifikatorom, a ne imenom ili e-poštom. AI nije dostupan u nekim regijama.</p>
+                <p>Nemojte upisivati osjetljive osobne podatke u AI upite ni u ono što skenirate.</p>
+            </div>
+
+            <div class="legal-section">
+                <h2>Glasovi, slike, prijevod i regija</h2>
+                <ul>
+                    <li><strong>Premium glasovi (Pro):</strong> tekst koji treba pročitati naglas šalje se putem naše usluge tvrtki Speechify ili ElevenLabs. Besplatni online glasovi na isti način koriste Google Cloud Text-to-Speech. Glasovi ugrađeni u vaš uređaj rade na vašem uređaju.</li>
+                    <li><strong>Vježbanje izgovora:</strong> koristi Appleovo prepoznavanje govora, koje se može izvoditi na vašem uređaju ili na Appleovim poslužiteljima. Zvuk mikrofona ne šalje se nama.</li>
+                    <li><strong>Slike riječi:</strong> riječ koju tražite šalje se tvrtki Pexels, koja vidi i vašu IP adresu.</li>
+                    <li><strong>Prijevod:</strong> riječ koju zatražite prevesti šalje se usluzi Google Translate, koja vidi i vašu IP adresu.</li>
+                    <li><strong>Provjera regije:</strong> budući da AI nije dostupan posvuda, aplikacija pita uslugu ipwho.is gdje se nalazi vaša IP adresa, a naši poslužitelji čitaju državu koju daje Cloudflare. Rezultat koristimo samo za uključivanje ili isključivanje AI-ja. Vašu lokaciju ne pohranjujemo.</li>
+                    <li><strong>Zaštita od zlouporabe:</strong> Apple DeviceCheck daje nam anonimnu oznaku po uređaju (na primjer, jesu li iskorišteni uvodni krediti). Ona vas ne identificira.</li>
                 </ul>
             </div>
 
             <div class="legal-section">
-                <h2>Treće strane koje koristimo</h2>
+                <h2>Kupnje</h2>
+                <p>Apple obrađuje sva plaćanja; mi nikada ne vidimo vašu karticu. RevenueCat prima status vaših kupnji i pretplate zajedno s korisničkim ID-jem aplikacije (nasumičan ID ili ID vašeg računa ako ste prijavljeni) kako bi otključao Pro. Ako ste prijavljeni, tvrtki RevenueCat prosljeđujemo i vašu e-poštu i ime.</p>
+            </div>
+
+            <div class="legal-section">
+                <h2>Analitika i dijagnostika</h2>
                 <ul>
-                    <li><strong>Analitika:</strong> anonimni podaci o korištenju i padovima za poboljšanje aplikacije. Osobni podaci se ne šalju.</li>
-                    <li><strong>App Store:</strong> samo provjera kupnje i pretplate. Apple obrađuje račune za potvrdu statusa pretplate. Podržano je obiteljsko dijeljenje.</li>
+                    <li>Koristimo Firebase Analytics za događaje korištenja (na primjer, koji se zasloni i značajke koriste), verziju aplikacije, model uređaja, verziju sustava i jezik, te Firebase Crashlytics za izvješća o rušenju i zapise grešaka.</li>
+                    <li>Koristimo ih samo za ispravljanje grešaka i poboljšanje aplikacije. Nema oglasa, nema praćenja kroz aplikacije ili web-stranice i nema App Tracking Transparency upita jer ne pratimo.</li>
+                    <li>Analitiku i izvješća o rušenju možete isključiti u Postavkama.</li>
                 </ul>
             </div>
 
             <div class="legal-section">
-                <h2>Vaša kontrola</h2>
+                <h2>Tko obrađuje podatke za nas</h2>
+                <table class="legal-table">
+                    <thead>
+                        <tr><th>Usluga</th><th>Svrha</th><th>Podaci</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Apple (iCloud, App Store, DeviceCheck, prepoznavanje govora)</td><td>Sinkronizacija, plaćanja, zaštita od zlouporabe, izgovor</td><td>Vaš rječnik (iCloud), kupnje, oznaka uređaja, govor</td></tr>
+                        <tr><td>Google Firebase (Authentication, Firestore, Cloud Messaging, Analytics, Crashlytics)</td><td>Prijava, profil, zajednički rječnici, sigurnosna kopija, obavijesti, dijagnostika</td><td>Podaci o računu, zajednički sadržaj, token za obavijesti, događaji korištenja, podaci o rušenju</td></tr>
+                        <tr><td>Google (Sign-In, Translate, Cloud Text-to-Speech)</td><td>Prijava putem Googlea, prijevod, besplatni online glasovi</td><td>Identitet za prijavu, riječi za prijevod, tekst za čitanje naglas</td></tr>
+                        <tr><td>Cloudflare</td><td>Smješta našu AI uslugu, predmemorije i brojače korištenja</td><td>AI zahtjevi, razgovor, krediti, predmemorija glasova, država, IP adresa</td></tr>
+                        <tr><td>OpenAI</td><td>AI definicije, razgovor, skeniranje, moderiranje</td><td>Riječi, upiti, poruke razgovora, fotografije ili tekst koje skenirate</td></tr>
+                        <tr><td>Speechify, ElevenLabs</td><td>Premium glasovi</td><td>Tekst za čitanje naglas, jezik i glas</td></tr>
+                        <tr><td>RevenueCat</td><td>Status pretplate</td><td>Korisnički ID aplikacije, kupnje, e-pošta i ime ako ste prijavljeni</td></tr>
+                        <tr><td>Pexels</td><td>Slike riječi</td><td>Tražene riječi, IP adresa</td></tr>
+                        <tr><td>ipwho.is</td><td>Provjera regije za AI</td><td>IP adresa</td></tr>
+                    </tbody>
+                </table>
+                <p>Ovi pružatelji djeluju prema našim uputama ili prema vlastitim uvjetima i politikama privatnosti. Ne prodajemo vaše podatke niti ih dijelimo u svrhu oglašavanja.</p>
+            </div>
+
+            <div class="legal-section">
+                <h2>Čuvanje i brisanje</h2>
                 <ul>
-                    <li>Analitiku možete ograničiti ili blokirati u postavkama uređaja ili mreže.</li>
-                    <li>Podatke o kupnji drži Apple; pretplate i obiteljsko dijeljenje upravljajte u postavkama Apple ID-a.</li>
+                    <li>Račun možete izbrisati u aplikaciji: Postavke → Profil → Izbriši račun. Time se brišu vaš profil, zajednički rječnici koje posjedujete (za sve), vaši unosi u tuđim zajedničkim rječnicima, vaša sigurnosna kopija, tokeni za obavijesti, AI razgovor, AI krediti i korištenje te vaš zapis u RevenueCatu, a briše se i vaša prijava. Riječi na vašem uređaju i u vašem iCloud-u ne diraju se; izbrišite ih u aplikaciji ili u postavkama iCloud-a.</li>
+                    <li>Brisanje računa ne otkazuje pretplatu na App Storeu. Otkažite je u Postavke → Apple ID → Pretplate.</li>
+                    <li>Anonimnu ili agregiranu statistiku korištenja i izvješća o rušenju čuvamo dok su potrebni za poboljšanje aplikacije, kao i oznaku po uređaju koja sprječava dvostruko preuzimanje uvodnih kredita.</li>
+                    <li>Pružatelji čuvaju podatke prema vlastitim politikama (vidi gore). Brisanje iz sigurnosnih kopija može kratko potrajati.</li>
                 </ul>
+            </div>
+
+            <div class="legal-section">
+                <h2>Vaša prava i izbori</h2>
+                <ul>
+                    <li>Svoje podatke možete pregledati, ispraviti, izbrisati i izvesti. Većina toga dostupna je u aplikaciji (profil, izvoz u Postavkama, brisanje računa). Za sve ostalo nam pišite.</li>
+                    <li>Privolu za AI značajke možete povući, a analitiku i izvješća o rušenju isključiti u Postavkama.</li>
+                    <li><strong>EU i UK (GDPR):</strong> vaše podatke obrađujemo kako bismo pružili aplikaciju koju ste zatražili (ugovor), uz vašu privolu za AI značajke te zbog našeg legitimnog interesa da aplikacija bude sigurna i ispravna (dijagnostika, zaštita od zlouporabe). Možete i prigovoriti obradi ili je ograničiti te podnijeti pritužbu nadležnom tijelu za zaštitu podataka.</li>
+                    <li><strong>Kalifornija (CCPA/CPRA):</strong> možete zatražiti informaciju o tome što prikupljamo te brisanje ili ispravak. Ne prodajemo osobne podatke niti ih dijelimo u svrhu oglašavanja i nećemo vas drukčije tretirati zbog korištenja ovih prava.</li>
+                    <li>Za ostvarivanje prava pišite na <a href="mailto:hello@mydictionary.org">hello@mydictionary.org</a> s adrese vašeg računa. Odgovaramo u roku od 30 dana.</li>
+                </ul>
+            </div>
+
+            <div class="legal-section">
+                <h2>Međunarodni prijenosi</h2>
+                <p>Naši pružatelji pružaju usluge u više zemalja, uključujući Sjedinjene Američke Države, pa se vaši podaci mogu obrađivati izvan vaše zemlje. Gdje je potrebno, oslanjamo se na zaštitne mjere poput standardnih ugovornih klauzula EU-a ili okvira pružatelja za prijenos podataka.</p>
+            </div>
+
+            <div class="legal-section">
+                <h2>Sigurnost</h2>
+                <p>Podaci se šalju šifriranim vezama, ključevi pružatelja ostaju na našim poslužiteljima, a ne u aplikaciji, a pristup podacima na poslužitelju je ograničen. Nijedan sustav nije savršeno siguran, stoga zaštitite svoj uređaj i prijavu.</p>
             </div>
 
             <div class="legal-section">
                 <h2>Djeca</h2>
-                <p>Aplikacija nije namijenjena osobama mlađim od 13 godina; svjesno ne prikupljamo njihove osobne podatke. Ako mislite da jesmo, kontaktirajte nas.</p>
+                <p>Aplikacija nije namijenjena djeci mlađoj od 13 godina (Uvjeti zahtijevaju 13+). Svjesno ne prikupljamo njihove osobne podatke. Ako smatrate da jesmo, obratite nam se i izbrisat ćemo ih.</p>
             </div>
 
             <div class="legal-section">
                 <h2>Izmjene</h2>
-                <p>Možemo ažurirati ovu politiku. Novu verziju objavljujemo u aplikaciji; pri većim promjenama obavijestit ćemo vas tamo ili e-mailom. Daljnja uporaba znači prihvaćanje ažurirane politike.</p>
+                <p>Ovu politiku možemo ažurirati. Novu verziju objavit ćemo ovdje s novim datumom, a o većim promjenama obavijestit ćemo vas u aplikaciji ili e-poštom. Ako nam treba nova privola, zatražit ćemo je.</p>
             </div>
 
             <div class="legal-contact-info">

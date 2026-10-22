@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Datenschutz - My Dictionary</title>
-    <meta name="description" content="Wir erfassen weder deine Wörter, Kontodaten noch deinen Lernfortschritt. Wir erfassen nur anonyme Analysen und Kaufhistorie (zur Abo-Prüfung). Wir…">
+    <meta name="description" content="Dein Wörterbuch liegt auf deinem Gerät und wird über dein eigenes iCloud synchronisiert. Für die Nutzung der App brauchst du kein Konto. Wenn du dich…">
     <link rel="canonical" href="https://www.mydictionary.org/de/privacy-policy.html">
     <link rel="alternate" hreflang="en" href="https://www.mydictionary.org/privacy-policy.html">
     <link rel="alternate" hreflang="ar" href="https://www.mydictionary.org/ar/privacy-policy.html">
@@ -69,69 +69,148 @@
             <div class="legal-header">
                 <div class="legal-logo">My Dictionary</div>
                 <h1 class="legal-subtitle">Datenschutzerklärung</h1>
-                <div class="legal-date">Zuletzt aktualisiert: März 2026</div>
+                <div class="legal-date">Zuletzt aktualisiert: Oktober 2026</div>
             </div>
 
             <div class="legal-section">
                 <h2>Kurz gesagt</h2>
                 <ul>
-                    <li>Wir erfassen weder deine Wörter, Kontodaten noch deinen Lernfortschritt.</li>
-                    <li>Wir erfassen nur anonyme Analysen und Kaufhistorie (zur Abo-Prüfung).</li>
-                    <li>Wir verkaufen deine Daten nicht und zeigen keine Werbung.</li>
-                    <li>Dein Wortschatz und Fortschritt bleiben auf deinem Gerät (oder in deiner eigenen Sync, falls die App es unterstützt).</li>
+                    <li>Dein Wörterbuch liegt auf deinem Gerät und wird über dein eigenes iCloud synchronisiert. Für die Nutzung der App brauchst du kein Konto.</li>
+                    <li>Wenn du dich anmeldest, speichern wir dein Profil und das, was du bewusst auf unseren Servern ablegst (geteilte Wörterbücher, eine optionale Sicherung).</li>
+                    <li>KI-Funktionen senden das, was du eingibst, sagst oder scannst, an unseren KI-Dienst und von dort an OpenAI. Vor der ersten KI-Anfrage bitten wir um deine Erlaubnis, und du kannst sie jederzeit in den Einstellungen widerrufen. Du kannst die App auch ohne KI nutzen.</li>
+                    <li>Wir verkaufen deine Daten nicht, zeigen keine Werbung, verfolgen dich nicht über andere Apps oder Websites hinweg und arbeiten nicht mit Datenhändlern zusammen.</li>
+                    <li>Du kannst dein Konto und deine Serverdaten in der App löschen: Einstellungen → Profil → Konto löschen.</li>
                 </ul>
             </div>
 
             <div class="legal-section">
-                <h2>Was wir erfassen</h2>
+                <h2>Wer wir sind</h2>
+                <p>My Dictionary wird von Aleksandr Riakhin, einem unabhängigen Entwickler, entwickelt. Wir sind der Verantwortliche für die hier beschriebenen personenbezogenen Daten. Kontakt: <a href="mailto:hello@mydictionary.org">hello@mydictionary.org</a>.</p>
+            </div>
+
+            <div class="legal-section">
+                <h2>Was auf deinem Gerät und in deinem iCloud bleibt</h2>
                 <ul>
-                    <li><strong>Anonyme Analysen:</strong> Nutzungsmuster, App-Version, Gerätetyp, OS-Version, Absturzberichte - ohne personenbezogene Kennungen.</li>
-                    <li><strong>Kaufhistorie:</strong> Abo-Status und Kaufbelege über den App Store zur Prüfung deines Zugangs zu kostenpflichtigen Funktionen.</li>
+                    <li>Deine Wörter, Definitionen, Notizen, Tags, Übungsergebnisse und Einstellungen werden auf deinem Gerät gespeichert.</li>
+                    <li>Sie werden über Apple iCloud (CloudKit) in deinem eigenen iCloud-Konto zwischen deinen Geräten synchronisiert. Wir können diese Daten nicht lesen; dafür gelten die Bedingungen und die Datenschutzerklärung von Apple.</li>
+                    <li>Fotos, die du für die Texterkennung (OCR) oder als Wortbilder auswählst oder aufnimmst, bleiben auf deinem Gerät, es sei denn, du nutzt eine Funktion, die ausdrücklich angibt, sie zu senden (siehe KI-Funktionen).</li>
                 </ul>
             </div>
 
             <div class="legal-section">
-                <h2>Was wir nicht erfassen</h2>
+                <h2>Was wir auf unseren Servern speichern</h2>
+                <p>Nur wenn du dich anmeldest (mit Apple oder Google) oder eine Funktion nutzt, die einen Server benötigt:</p>
                 <ul>
-                    <li>Deine Vokabeln oder Wörterbuchinhalte</li>
-                    <li>Kontodaten (E-Mail, Name, Anmeldedaten)</li>
-                    <li>Lernfortschritt oder Übungsdaten</li>
-                    <li>Alle von dir in der App erstellten Inhalte</li>
+                    <li><strong>Konto und Profil:</strong> deine Anmeldekennung, E-Mail-Adresse, dein Name und Spitzname, gespeichert in Firebase Authentication und Firestore (Google).</li>
+                    <li><strong>Geteilte Wörterbücher:</strong> die Wörter und Notizen in Wörterbüchern, die du teilst, ihre Mitwirkenden (E-Mail, Spitzname) sowie Likes oder Schwierigkeitsmarkierungen. Alle, die du einlädst, können diese Inhalte sehen.</li>
+                    <li><strong>Optionale Sicherung:</strong> Wenn du „Sicherung hochladen“ tippst, wird eine Kopie deiner Wörter in Firestore unter deinem Konto gespeichert. Sie wird bei jedem Hochladen ersetzt und beim Löschen deines Kontos entfernt.</li>
+                    <li><strong>Push-Benachrichtigungen:</strong> wenn du sie erlaubst, das Benachrichtigungs-Token deines Geräts (Firebase Cloud Messaging).</li>
+                    <li><strong>KI-Chat:</strong> Dein Chat mit Pip wird in unserem KI-Dienst gespeichert, damit die Unterhaltung auf deinen Geräten fortgesetzt werden kann. Er wird etwa 30 Tage nach der letzten Nachricht automatisch gelöscht, wenn du den Chat leerst oder wenn du dein Konto löschst. Dort werden außerdem kurzlebige KI-Sitzungsdaten (etwa 30 Minuten) sowie dein KI-Credit-Guthaben und Nutzungszähler gespeichert.</li>
+                    <li><strong>Stimmen:</strong> Für Premium-Stimmen erzeugte Audiodaten werden auf unseren Servern zwischengespeichert und können für andere Nutzer wiederverwendet werden, die denselben Text mit derselben Stimme anfordern. Der Cache ist nicht mit dir verknüpft.</li>
+                    <li><strong>Wort-Cache:</strong> Für ein Wort erzeugte Definitionen können bis zu 90 Tage zwischengespeichert und wiederverwendet werden, ohne Verknüpfung mit dir.</li>
                 </ul>
             </div>
 
             <div class="legal-section">
-                <h2>Was wir nicht tun</h2>
+                <h2>KI-Funktionen</h2>
+                <p>KI-Definitionen, der Pip-Chat, Scan, Sammlungen, Quiz, Wortformen und ähnliche Funktionen werden von unserem KI-Dienst (gehostet bei Cloudflare) verarbeitet, der die Anfrage an OpenAI weiterleitet. Was wir senden, hängt von der Funktion ab:</p>
                 <ul>
-                    <li>Wir verkaufen oder vermieten deine Daten nicht.</li>
-                    <li>Wir geben deine Daten nicht an Dritte weiter, außer für anonyme Analysen und Abo-Prüfung (siehe unten).</li>
+                    <li>Wörter, Wendungen, Definitionen und Notizen, die du eingibst oder zu denen du fragst;</li>
+                    <li>deine Nachrichten an Pip und der Wörterbuchkontext, den Pip für die Antwort braucht (zum Beispiel Wörter aus deinem Wörterbuch);</li>
+                    <li>Fotos, die du scannst, oder daraus erkannter Text, wenn du Scan mit KI nutzt;</li>
+                    <li>Vorgaben für Wortsammlungen und deine Spracheinstellungen.</li>
+                </ul>
+                <p>Vor der ersten KI-Anfrage bitten wir um deine Erlaubnis, und du kannst sie jederzeit in den Einstellungen widerrufen. Ohne sie sind die KI-Funktionen aus, und alles andere funktioniert weiter. Einige Anfragen werden mit dem Moderationsdienst von OpenAI geprüft.</p>
+                <p>OpenAI verarbeitet diese Daten, um die Antwort zu erzeugen. Nach den API-Bedingungen von OpenAI werden API-Daten standardmäßig nicht zum Training seiner Modelle verwendet, und Anfragen und Antworten können für einen begrenzten Zeitraum (derzeit bis zu 30 Tage) aufbewahrt werden, um den Dienst bereitzustellen und Missbrauch zu erkennen. Wir identifizieren dich gegenüber OpenAI nur über eine technische Nutzerkennung, nicht über deinen Namen oder deine E-Mail-Adresse. In manchen Regionen ist KI nicht verfügbar.</p>
+                <p>Gib in KI-Anfragen und in dem, was du scannst, keine sensiblen personenbezogenen Informationen ein.</p>
+            </div>
+
+            <div class="legal-section">
+                <h2>Stimmen, Bilder, Übersetzung und Region</h2>
+                <ul>
+                    <li><strong>Premium-Stimmen (Pro):</strong> Der vorzulesende Text wird über unseren Dienst an Speechify oder ElevenLabs gesendet. Kostenlose Online-Stimmen nutzen auf dieselbe Weise Google Cloud Text-to-Speech. In dein Gerät integrierte Stimmen laufen auf deinem Gerät.</li>
+                    <li><strong>Ausspracheübung:</strong> nutzt die Spracherkennung von Apple, die auf deinem Gerät oder auf Servern von Apple laufen kann. Mikrofonaudio wird nicht an uns gesendet.</li>
+                    <li><strong>Wortbilder:</strong> Das gesuchte Wort wird an Pexels gesendet, das auch deine IP-Adresse sieht.</li>
+                    <li><strong>Übersetzung:</strong> Ein Wort, das du übersetzen lässt, wird an Google Translate gesendet, das auch deine IP-Adresse sieht.</li>
+                    <li><strong>Regionsprüfung:</strong> Da KI nicht überall verfügbar ist, fragt die App den Dienst ipwho.is, wo sich deine IP-Adresse befindet, und unsere Server lesen das Land von Cloudflare ab. Wir verwenden das Ergebnis nur, um KI ein- oder auszuschalten. Deinen Standort speichern wir nicht.</li>
+                    <li><strong>Missbrauchsschutz:</strong> Apple DeviceCheck liefert uns eine anonyme Markierung pro Gerät (zum Beispiel, ob Willkommens-Credits genutzt wurden). Sie identifiziert dich nicht.</li>
                 </ul>
             </div>
 
             <div class="legal-section">
-                <h2>Von uns genutzte Dritte</h2>
+                <h2>Käufe</h2>
+                <p>Apple wickelt alle Zahlungen ab; wir sehen deine Karte nie. RevenueCat erhält deinen Kauf- und Abostatus zusammen mit einer App-Nutzer-ID (einer zufälligen ID oder deiner Konto-ID, wenn du angemeldet bist), um Pro freizuschalten. Wenn du angemeldet bist, geben wir außerdem deine E-Mail-Adresse und deinen Namen an RevenueCat weiter.</p>
+            </div>
+
+            <div class="legal-section">
+                <h2>Analyse und Diagnose</h2>
                 <ul>
-                    <li><strong>Analysen:</strong> anonyme Nutzungs- und Absturzdaten zur Verbesserung der App. Es werden keine personenbezogenen Daten übermittelt.</li>
-                    <li><strong>App Store:</strong> nur zur Prüfung von Käufen und Abos. Apple verarbeitet Belege zur Bestätigung deines Abo-Status. Familienfreigabe wird unterstützt.</li>
+                    <li>Wir nutzen Firebase Analytics für Nutzungsereignisse (zum Beispiel, welche Bildschirme und Funktionen genutzt werden), App-Version, Gerätemodell, Betriebssystemversion und Sprache sowie Firebase Crashlytics für Absturzberichte und Fehlerprotokolle.</li>
+                    <li>Wir verwenden sie nur, um Fehler zu beheben und die App zu verbessern. Es gibt keine Werbung, kein Tracking über Apps oder Websites hinweg und keine App-Tracking-Transparenz-Abfrage, weil wir nicht tracken.</li>
+                    <li>Du kannst Analyse und Absturzberichte in den Einstellungen ausschalten.</li>
                 </ul>
             </div>
 
             <div class="legal-section">
-                <h2>Deine Kontrolle</h2>
+                <h2>Wer Daten für uns verarbeitet</h2>
+                <table class="legal-table">
+                    <thead>
+                        <tr><th>Dienst</th><th>Zweck</th><th>Daten</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Apple (iCloud, App Store, DeviceCheck, Spracherkennung)</td><td>Synchronisierung, Zahlungen, Missbrauchsschutz, Aussprache</td><td>Dein Wörterbuch (iCloud), Käufe, Gerätemarkierung, Sprache</td></tr>
+                        <tr><td>Google Firebase (Authentication, Firestore, Cloud Messaging, Analytics, Crashlytics)</td><td>Anmeldung, Profil, geteilte Wörterbücher, Sicherung, Benachrichtigungen, Diagnose</td><td>Kontodaten, geteilte Inhalte, Benachrichtigungs-Token, Nutzungsereignisse, Absturzdaten</td></tr>
+                        <tr><td>Google (Sign-In, Translate, Cloud Text-to-Speech)</td><td>Anmeldung mit Google, Übersetzung, kostenlose Online-Stimmen</td><td>Anmeldeidentität, zu übersetzende Wörter, vorzulesender Text</td></tr>
+                        <tr><td>Cloudflare</td><td>Hostet unseren KI-Dienst, Caches und Nutzungszähler</td><td>KI-Anfragen, Chatverlauf, Credits, Stimmen-Cache, Land, IP-Adresse</td></tr>
+                        <tr><td>OpenAI</td><td>KI-Definitionen, Chat, Scan, Moderation</td><td>Wörter, Anfragen, Chatnachrichten, Fotos oder Text, die du scannst</td></tr>
+                        <tr><td>Speechify, ElevenLabs</td><td>Premium-Stimmen</td><td>Vorzulesender Text, Sprache und Stimme</td></tr>
+                        <tr><td>RevenueCat</td><td>Abostatus</td><td>App-Nutzer-ID, Käufe, E-Mail und Name bei Anmeldung</td></tr>
+                        <tr><td>Pexels</td><td>Wortbilder</td><td>Suchwörter, IP-Adresse</td></tr>
+                        <tr><td>ipwho.is</td><td>Regionsprüfung für KI</td><td>IP-Adresse</td></tr>
+                    </tbody>
+                </table>
+                <p>Diese Anbieter handeln nach unseren Weisungen oder gemäß ihren eigenen Bedingungen und Datenschutzerklärungen. Wir verkaufen deine Daten nicht und geben sie nicht für Werbezwecke weiter.</p>
+            </div>
+
+            <div class="legal-section">
+                <h2>Aufbewahrung und Löschung</h2>
                 <ul>
-                    <li>Analysen kannst du in den Geräte- oder Netzwerkeinstellungen einschränken oder blockieren.</li>
-                    <li>Kaufdaten werden von Apple gehalten; Abos und Familienfreigabe in den Einstellungen deiner Apple-ID verwalten.</li>
+                    <li>Du kannst dein Konto in der App löschen: Einstellungen → Profil → Konto löschen. Dadurch werden dein Profil, von dir besessene geteilte Wörterbücher (für alle), deine Einträge in geteilten Wörterbüchern anderer, deine Sicherung, Benachrichtigungs-Tokens, dein KI-Chat, deine KI-Credits und Nutzung sowie dein RevenueCat-Eintrag entfernt, und deine Anmeldung wird gelöscht. Wörter auf deinem Gerät und in deinem iCloud bleiben unberührt; lösche sie in der App oder in den iCloud-Einstellungen.</li>
+                    <li>Das Löschen deines Kontos kündigt kein App-Store-Abonnement. Kündige es unter Einstellungen → Apple ID → Abonnements.</li>
+                    <li>Anonyme oder aggregierte Nutzungsstatistiken und Absturzberichte bewahren wir so lange auf, wie es zur Verbesserung der App nötig ist, ebenso eine Markierung pro Gerät, die verhindert, dass Willkommens-Credits zweimal beansprucht werden.</li>
+                    <li>Anbieter bewahren Daten gemäß ihren eigenen Richtlinien auf (siehe oben). Das Bereinigen von Sicherungskopien kann kurze Zeit dauern.</li>
                 </ul>
+            </div>
+
+            <div class="legal-section">
+                <h2>Deine Rechte und Wahlmöglichkeiten</h2>
+                <ul>
+                    <li>Du kannst auf deine Daten zugreifen, sie berichtigen, löschen und exportieren. Das meiste geht direkt in der App (Profil, Export in den Einstellungen, Kontolöschung). Für alles Weitere schreib uns.</li>
+                    <li>Du kannst deine Einwilligung in KI-Funktionen widerrufen und Analyse sowie Absturzberichte in den Einstellungen ausschalten.</li>
+                    <li><strong>EU und Vereinigtes Königreich (DSGVO):</strong> Wir verarbeiten deine Daten, um die von dir gewünschte App bereitzustellen (Vertrag), mit deiner Einwilligung für KI-Funktionen und aufgrund unseres berechtigten Interesses, die App sicher und funktionsfähig zu halten (Diagnose, Missbrauchsschutz). Du kannst der Verarbeitung außerdem widersprechen oder sie einschränken lassen und dich bei deiner Datenschutzaufsichtsbehörde beschweren.</li>
+                    <li><strong>Kalifornien (CCPA/CPRA):</strong> Du kannst erfragen, was wir erheben, und die Löschung oder Berichtigung verlangen. Wir verkaufen personenbezogene Daten nicht und geben sie nicht für Werbung weiter, und wir behandeln dich nicht schlechter, wenn du diese Rechte ausübst.</li>
+                    <li>Um ein Recht auszuüben, schreib an <a href="mailto:hello@mydictionary.org">hello@mydictionary.org</a> von der Adresse deines Kontos. Wir antworten innerhalb von 30 Tagen.</li>
+                </ul>
+            </div>
+
+            <div class="legal-section">
+                <h2>Internationale Übermittlungen</h2>
+                <p>Unsere Anbieter betreiben Dienste in mehreren Ländern, darunter den USA, daher können deine Daten außerhalb deines Landes verarbeitet werden. Soweit erforderlich, stützen wir uns auf Garantien wie die EU-Standardvertragsklauseln oder die Datenübermittlungsmechanismen der Anbieter.</p>
+            </div>
+
+            <div class="legal-section">
+                <h2>Sicherheit</h2>
+                <p>Daten werden über verschlüsselte Verbindungen übertragen, die Schlüssel der Anbieter liegen auf unseren Servern und nicht in der App, und der Zugriff auf Serverdaten ist beschränkt. Kein System ist vollkommen sicher; bitte schütze dein Gerät und deine Anmeldung.</p>
             </div>
 
             <div class="legal-section">
                 <h2>Kinder</h2>
-                <p>Die App richtet sich nicht an unter 13-Jährige; wir erfassen wissentlich keine personenbezogenen Daten von Kindern. Wenn du anderer Ansicht bist, kontaktiere uns.</p>
+                <p>Die App richtet sich nicht an Kinder unter 13 Jahren (die Nutzungsbedingungen verlangen mindestens 13). Wir erfassen wissentlich keine personenbezogenen Daten von ihnen. Wenn du glaubst, dass wir es getan haben, kontaktiere uns, und wir löschen sie.</p>
             </div>
 
             <div class="legal-section">
                 <h2>Änderungen</h2>
-                <p>Wir können diese Richtlinie aktualisieren. Die neue Fassung wird in der App veröffentlicht; bei wesentlichen Änderungen informieren wir dich dort oder per E-Mail. Fortgesetzte Nutzung gilt als Zustimmung zur aktualisierten Richtlinie.</p>
+                <p>Wir können diese Erklärung aktualisieren. Wir veröffentlichen die neue Version hier mit neuem Datum und informieren dich bei größeren Änderungen in der App oder per E-Mail. Wenn wir eine neue Einwilligung brauchen, holen wir sie ein.</p>
             </div>
 
             <div class="legal-contact-info">

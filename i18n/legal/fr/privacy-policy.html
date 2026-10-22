@@ -3,69 +3,148 @@
             <div class="legal-header">
                 <div class="legal-logo">My Dictionary</div>
                 <div class="legal-subtitle">Politique de confidentialité</div>
-                <div class="legal-date">Dernière mise à jour : mars 2026</div>
+                <div class="legal-date">Dernière mise à jour : octobre 2026</div>
             </div>
 
             <div class="legal-section">
                 <h2>En bref</h2>
                 <ul>
-                    <li>Nous ne collectons pas vos mots, données de compte ni progression d’apprentissage.</li>
-                    <li>Nous collectons uniquement des analyses anonymes et l’historique d’achats (pour valider l’abonnement).</li>
-                    <li>Nous ne vendons pas vos données et n’affichent pas de publicité.</li>
-                    <li>Votre vocabulaire et progression restent sur votre appareil (ou dans votre propre synchronisation, si l’app le permet).</li>
+                    <li>Votre dictionnaire est stocké sur votre appareil et se synchronise via votre propre iCloud. Aucun compte n’est nécessaire pour utiliser l’app.</li>
+                    <li>Si vous vous connectez, nous stockons votre profil et ce que vous choisissez de placer sur nos serveurs (dictionnaires partagés, sauvegarde facultative).</li>
+                    <li>Les fonctions d’IA envoient ce que vous saisissez, dites ou scannez à notre service d’IA, puis à OpenAI. Nous demandons votre autorisation avant la première requête d’IA, et vous pouvez la retirer dans les Réglages. Vous pouvez utiliser l’app sans IA.</li>
+                    <li>Nous ne vendons pas vos données, nous n’affichons pas de publicité, nous ne vous suivons pas d’une app ou d’un site à l’autre et nous ne travaillons pas avec des courtiers en données.</li>
+                    <li>Vous pouvez supprimer votre compte et vos données serveur dans l’app : Réglages → Profil → Supprimer le compte.</li>
                 </ul>
             </div>
 
             <div class="legal-section">
-                <h2>Ce que nous collectons</h2>
+                <h2>Qui nous sommes</h2>
+                <p>My Dictionary est créée par Aleksandr Riakhin, développeur indépendant. Nous sommes le responsable du traitement des données personnelles décrites ici. Contact : <a href="mailto:hello@mydictionary.org">hello@mydictionary.org</a>.</p>
+            </div>
+
+            <div class="legal-section">
+                <h2>Ce qui reste sur votre appareil et dans votre iCloud</h2>
                 <ul>
-                    <li><strong>Analyses anonymes :</strong> modes d’utilisation, version de l’app, type d’appareil, version du système, rapports de plantage - sans identifiants personnels.</li>
-                    <li><strong>Historique d’achats :</strong> statut d’abonnement et reçus d’achat via l’App Store pour valider votre accès aux fonctionnalités payantes.</li>
+                    <li>Vos mots, définitions, notes, étiquettes, résultats d’entraînement et réglages sont stockés sur votre appareil.</li>
+                    <li>Ils se synchronisent entre vos appareils via Apple iCloud (CloudKit), dans votre propre compte iCloud. Nous ne pouvons pas lire ces données ; les conditions et la politique de confidentialité d’Apple s’y appliquent.</li>
+                    <li>Les photos que vous choisissez ou prenez pour la reconnaissance de texte ou les images de mots restent sur votre appareil, sauf si vous utilisez une fonction qui indique les envoyer (voir Fonctions d’IA).</li>
                 </ul>
             </div>
 
             <div class="legal-section">
-                <h2>Ce que nous ne collectons pas</h2>
+                <h2>Ce que nous stockons sur nos serveurs</h2>
+                <p>Uniquement si vous vous connectez (avec Apple ou Google) ou utilisez une fonction qui nécessite un serveur :</p>
                 <ul>
-                    <li>Vos mots de vocabulaire ni le contenu du dictionnaire</li>
-                    <li>Données de compte (e-mail, nom, identifiants)</li>
-                    <li>Progression d’apprentissage ou données d’étude</li>
-                    <li>Tout contenu que vous créez dans l’app</li>
+                    <li><strong>Compte et profil :</strong> votre identifiant de connexion, votre adresse e-mail, votre nom et votre pseudo, conservés dans Firebase Authentication et Firestore (Google).</li>
+                    <li><strong>Dictionnaires partagés :</strong> les mots et notes des dictionnaires que vous partagez, leurs collaborateurs (e-mail, pseudo) ainsi que les mentions « j’aime » ou de difficulté. Toutes les personnes que vous invitez peuvent voir ce contenu.</li>
+                    <li><strong>Sauvegarde facultative :</strong> si vous touchez « Envoyer la sauvegarde », une copie de vos mots est stockée dans Firestore sous votre compte. Elle est remplacée à chaque envoi et supprimée avec votre compte.</li>
+                    <li><strong>Notifications push :</strong> si vous les autorisez, le jeton de notification de votre appareil (Firebase Cloud Messaging).</li>
+                    <li><strong>Chat IA :</strong> votre conversation avec Pip est conservée sur notre service d’IA afin de pouvoir la poursuivre sur vos appareils. Elle est supprimée automatiquement environ 30 jours après le dernier message, lorsque vous effacez le chat ou lorsque vous supprimez votre compte. Des données de session d’IA de courte durée (environ 30 minutes), votre solde de crédits d’IA et vos compteurs d’utilisation y sont également conservés.</li>
+                    <li><strong>Voix :</strong> l’audio généré pour les voix premium est mis en cache sur nos serveurs et peut être réutilisé pour d’autres utilisateurs qui demandent le même texte avec la même voix. Ce cache n’est pas lié à vous.</li>
+                    <li><strong>Cache de mots :</strong> les définitions générées pour un mot peuvent être mises en cache jusqu’à 90 jours et réutilisées, sans lien avec vous.</li>
                 </ul>
             </div>
 
             <div class="legal-section">
-                <h2>Ce que nous ne faisons pas</h2>
+                <h2>Fonctions d’IA</h2>
+                <p>Les définitions par IA, le chat Pip, le scan, les collections, les quiz, les formes de mots et fonctions similaires sont traités par notre service d’IA (hébergé chez Cloudflare), qui transmet la requête à OpenAI. Ce que nous envoyons dépend de la fonction :</p>
                 <ul>
-                    <li>Nous ne vendons ni ne louons vos données.</li>
-                    <li>Nous ne partageons pas vos données avec des tiers sauf pour les analyses anonymes et la validation d’abonnement (voir ci-dessous).</li>
+                    <li>les mots, expressions, définitions et notes que vous saisissez ou sur lesquels vous posez une question ;</li>
+                    <li>vos messages à Pip et le contexte du dictionnaire dont Pip a besoin pour répondre (par exemple des mots de votre dictionnaire) ;</li>
+                    <li>les photos que vous scannez, ou le texte qui en est reconnu, lorsque vous utilisez le scan avec IA ;</li>
+                    <li>les demandes de collections de mots et vos réglages de langue.</li>
+                </ul>
+                <p>Nous demandons votre autorisation avant la première requête d’IA, et vous pouvez la retirer à tout moment dans les Réglages. Sans elle, les fonctions d’IA sont désactivées et tout le reste fonctionne. Certaines requêtes sont vérifiées par le service de modération d’OpenAI.</p>
+                <p>OpenAI traite ces données pour fournir la réponse. Selon les conditions de son API, OpenAI n’utilise pas par défaut les données de l’API pour entraîner ses modèles, et peut conserver les requêtes et réponses pendant une durée limitée (actuellement jusqu’à 30 jours) pour fournir le service et détecter les abus. Nous vous identifions auprès d’OpenAI uniquement par un identifiant technique, et non par votre nom ou votre e-mail. L’IA n’est pas disponible dans certaines régions.</p>
+                <p>Ne saisissez pas d’informations personnelles sensibles dans les demandes d’IA ni dans ce que vous scannez.</p>
+            </div>
+
+            <div class="legal-section">
+                <h2>Voix, images, traduction et région</h2>
+                <ul>
+                    <li><strong>Voix premium (Pro) :</strong> le texte à lire à voix haute est envoyé, via notre service, à Speechify ou ElevenLabs. Les voix en ligne gratuites utilisent Google Cloud Text-to-Speech de la même manière. Les voix intégrées à votre appareil fonctionnent sur votre appareil.</li>
+                    <li><strong>Entraînement à la prononciation :</strong> utilise la reconnaissance vocale d’Apple, qui peut s’exécuter sur votre appareil ou sur les serveurs d’Apple. L’audio du microphone ne nous est pas envoyé.</li>
+                    <li><strong>Images de mots :</strong> le mot que vous recherchez est envoyé à Pexels, qui voit aussi votre adresse IP.</li>
+                    <li><strong>Traduction :</strong> le mot que vous demandez de traduire est envoyé à Google Traduction, qui voit aussi votre adresse IP.</li>
+                    <li><strong>Vérification de la région :</strong> l’IA n’étant pas disponible partout, l’app demande au service ipwho.is où se situe votre adresse IP, et nos serveurs lisent le pays fourni par Cloudflare. Nous utilisons le résultat uniquement pour activer ou désactiver l’IA. Nous ne conservons pas votre position.</li>
+                    <li><strong>Protection contre les abus :</strong> Apple DeviceCheck nous fournit un indicateur anonyme par appareil (par exemple, si les crédits de bienvenue ont été utilisés). Il ne vous identifie pas.</li>
                 </ul>
             </div>
 
             <div class="legal-section">
-                <h2>Tiers que nous utilisons</h2>
+                <h2>Achats</h2>
+                <p>Apple traite tous les paiements ; nous ne voyons jamais votre carte. RevenueCat reçoit l’état de vos achats et abonnements ainsi qu’un identifiant d’utilisateur de l’app (un identifiant aléatoire, ou l’identifiant de votre compte si vous êtes connecté) afin de débloquer Pro. Si vous êtes connecté, nous transmettons aussi votre e-mail et votre nom à RevenueCat.</p>
+            </div>
+
+            <div class="legal-section">
+                <h2>Statistiques et diagnostics</h2>
                 <ul>
-                    <li><strong>Analyses :</strong> données d’utilisation et de plantage anonymes pour améliorer l’app. Aucune donnée personnelle n’est envoyée.</li>
-                    <li><strong>App Store :</strong> validation des achats et abonnements uniquement. Apple traite les reçus pour confirmer votre statut d’abonnement. Le partage familial est pris en charge.</li>
+                    <li>Nous utilisons Firebase Analytics pour les événements d’utilisation (par exemple, les écrans et fonctions utilisés), la version de l’app, le modèle d’appareil, la version du système et la langue, et Firebase Crashlytics pour les rapports de plantage et les journaux d’erreurs.</li>
+                    <li>Nous les utilisons uniquement pour corriger des bogues et améliorer l’app. Pas de publicité, pas de suivi entre apps ou sites, et pas de demande App Tracking Transparency puisque nous ne suivons pas.</li>
+                    <li>Vous pouvez désactiver les statistiques et les rapports de plantage dans les Réglages.</li>
                 </ul>
             </div>
 
             <div class="legal-section">
-                <h2>Votre contrôle</h2>
+                <h2>Qui traite des données pour nous</h2>
+                <table class="legal-table">
+                    <thead>
+                        <tr><th>Service</th><th>Finalité</th><th>Données</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Apple (iCloud, App Store, DeviceCheck, reconnaissance vocale)</td><td>Synchronisation, paiements, protection contre les abus, prononciation</td><td>Votre dictionnaire (iCloud), achats, indicateur d’appareil, voix</td></tr>
+                        <tr><td>Google Firebase (Authentication, Firestore, Cloud Messaging, Analytics, Crashlytics)</td><td>Connexion, profil, dictionnaires partagés, sauvegarde, notifications, diagnostics</td><td>Informations de compte, contenu partagé, jeton de notification, événements d’utilisation, données de plantage</td></tr>
+                        <tr><td>Google (Sign-In, Traduction, Cloud Text-to-Speech)</td><td>Connexion avec Google, traduction, voix en ligne gratuites</td><td>Identité de connexion, mots à traduire, texte à lire à voix haute</td></tr>
+                        <tr><td>Cloudflare</td><td>Héberge notre service d’IA, les caches et les compteurs d’utilisation</td><td>Requêtes d’IA, fil de chat, crédits, cache des voix, pays, adresse IP</td></tr>
+                        <tr><td>OpenAI</td><td>Définitions par IA, chat, scan, modération</td><td>Mots, demandes, messages de chat, photos ou texte que vous scannez</td></tr>
+                        <tr><td>Speechify, ElevenLabs</td><td>Voix premium</td><td>Texte à lire à voix haute, langue et voix</td></tr>
+                        <tr><td>RevenueCat</td><td>État des abonnements</td><td>Identifiant d’utilisateur de l’app, achats, e-mail et nom si connecté</td></tr>
+                        <tr><td>Pexels</td><td>Images de mots</td><td>Mots recherchés, adresse IP</td></tr>
+                        <tr><td>ipwho.is</td><td>Vérification de région pour l’IA</td><td>Adresse IP</td></tr>
+                    </tbody>
+                </table>
+                <p>Ces prestataires agissent selon nos instructions ou selon leurs propres conditions et politiques de confidentialité. Nous ne vendons pas vos données et ne les partageons pas à des fins publicitaires.</p>
+            </div>
+
+            <div class="legal-section">
+                <h2>Conservation et suppression</h2>
                 <ul>
-                    <li>Vous pouvez limiter ou bloquer les analyses dans les réglages de l’appareil ou du réseau.</li>
-                    <li>Les données d’achat sont détenues par Apple ; gérez abonnements et partage familial dans les réglages de votre Apple ID.</li>
+                    <li>Vous pouvez supprimer votre compte dans l’app : Réglages → Profil → Supprimer le compte. Cela supprime votre profil, les dictionnaires partagés dont vous êtes propriétaire (pour tout le monde), vos entrées dans les dictionnaires partagés d’autres personnes, votre sauvegarde, les jetons de notification, le chat IA, les crédits et l’utilisation de l’IA, ainsi que votre fiche RevenueCat, et supprime votre connexion. Les mots sur votre appareil et dans votre iCloud ne sont pas touchés ; supprimez-les dans l’app ou dans les réglages iCloud.</li>
+                    <li>La suppression du compte n’annule pas un abonnement App Store. Annulez-le dans Réglages → Apple ID → Abonnements.</li>
+                    <li>Nous conservons des statistiques d’utilisation anonymes ou agrégées et des rapports de plantage aussi longtemps que nécessaire pour améliorer l’app, ainsi qu’un indicateur par appareil qui empêche de réclamer deux fois les crédits de bienvenue.</li>
+                    <li>Les prestataires conservent les données selon leurs propres politiques (voir ci-dessus). L’effacement des sauvegardes peut prendre un peu de temps.</li>
                 </ul>
+            </div>
+
+            <div class="legal-section">
+                <h2>Vos droits et vos choix</h2>
+                <ul>
+                    <li>Vous pouvez accéder à vos données, les corriger, les supprimer et les exporter. La plupart de ces actions sont dans l’app (profil, export dans les Réglages, suppression du compte). Pour le reste, écrivez-nous.</li>
+                    <li>Vous pouvez retirer votre consentement aux fonctions d’IA et désactiver les statistiques et les rapports de plantage dans les Réglages.</li>
+                    <li><strong>UE et Royaume-Uni (RGPD) :</strong> nous traitons vos données pour fournir l’app que vous avez demandée (contrat), avec votre consentement pour les fonctions d’IA, et dans notre intérêt légitime à maintenir l’app sûre et fonctionnelle (diagnostics, protection contre les abus). Vous pouvez aussi vous opposer au traitement ou le limiter, et déposer une plainte auprès de votre autorité de protection des données.</li>
+                    <li><strong>Californie (CCPA/CPRA) :</strong> vous pouvez demander ce que nous collectons, ainsi que la suppression ou la correction de ces données. Nous ne vendons pas et ne partageons pas d’informations personnelles à des fins publicitaires, et nous ne vous traiterons pas différemment parce que vous exercez ces droits.</li>
+                    <li>Pour exercer un droit, écrivez à <a href="mailto:hello@mydictionary.org">hello@mydictionary.org</a> depuis l’adresse de votre compte. Nous répondons sous 30 jours.</li>
+                </ul>
+            </div>
+
+            <div class="legal-section">
+                <h2>Transferts internationaux</h2>
+                <p>Nos prestataires exploitent des services dans plusieurs pays, dont les États-Unis ; vos données peuvent donc être traitées en dehors de votre pays. Lorsque c’est requis, nous nous appuyons sur des garanties telles que les clauses contractuelles types de l’UE ou les cadres de transfert de données des prestataires.</p>
+            </div>
+
+            <div class="legal-section">
+                <h2>Sécurité</h2>
+                <p>Les données sont transmises par des connexions chiffrées, les clés des prestataires restent sur nos serveurs et non dans l’app, et l’accès aux données du serveur est limité. Aucun système n’est parfaitement sûr ; protégez donc votre appareil et votre connexion.</p>
             </div>
 
             <div class="legal-section">
                 <h2>Enfants</h2>
-                <p>L’app ne s’adresse pas aux moins de 13 ans ; nous ne collectons pas sciemment leurs données personnelles. Si vous pensez le contraire, contactez-nous.</p>
+                <p>L’app ne s’adresse pas aux enfants de moins de 13 ans (les Conditions exigent 13 ans ou plus). Nous ne collectons pas sciemment leurs données personnelles. Si vous pensez que nous l’avons fait, contactez-nous et nous les supprimerons.</p>
             </div>
 
             <div class="legal-section">
                 <h2>Modifications</h2>
-                <p>Nous pouvons mettre à jour cette politique. La nouvelle version sera publiée dans l’app et, en cas de changement important, nous vous préviendrons là ou par e-mail. L’utilisation continue vaut acceptation de la politique mise à jour.</p>
+                <p>Nous pouvons mettre à jour cette politique. Nous publierons la nouvelle version ici avec une nouvelle date et, pour les changements importants, vous en informerons dans l’app ou par e-mail. Si un nouveau consentement est nécessaire, nous vous le demanderons.</p>
             </div>
 
             <div class="legal-contact-info">

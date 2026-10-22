@@ -238,3 +238,7 @@ h3 { font-size: 22px; letter-spacing: -0.01em; line-height: 1.2; }
 .document-description { color: var(--soft); margin-top: 6px; }
 .document-button { display: inline-block; margin-top: 14px; color: var(--green); font-weight: 600; }
 .tool-list li { margin-bottom: 6px; }
+.legal-table { width: 100%; border-collapse: collapse; font-size: 15px; margin: 8px 0 14px; }
+.legal-table th, .legal-table td { text-align: start; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--cream-2); }
+.legal-table th { font-weight: 700; }
+@media (max-width: 639px) { .legal-table { font-size: 14px; } .legal-table th, .legal-table td { padding: 6px 6px; } }
