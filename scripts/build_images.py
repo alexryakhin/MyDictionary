@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Build the website's section pictures from the 7.0 App Store captures.
+"""Build the website's section pictures from the App Store screenshot scenes.
 
-Each section gets one transparent WebP scene made only of real 7.0 UI: one or two iPhones with
-captures from that language's store, and Pip where he fits. Nothing is rotated; phones overlap like
-the App Store screenshots. Sources live in the app repo this site is a submodule of:
-docs/aso/screenshots/source/captures-7.0/iphone/<store>/, source/app/iphone-frame.png and docs/aso/DuckPNG.
+Each section shows one transparent WebP scene of real 7.0 UI from that language's store, the same scenes the
+App Store sets use (docs/aso/screenshots/make_scenes_7.py): iPhones, the iPhone Duo (folded and open) and the
+Mac, with Pip. This file also holds the picture helpers make_scenes_7.py builds those scenes with (phone,
+place, duck). Build the scenes first: `python3 make_scenes_7.py <store>` and `--duo <store>`.
 
     python3 scripts/build_images.py            # English and every language
     python3 scripts/build_images.py ja ko      # just these
@@ -29,8 +29,21 @@ STORES = {"en": "en-US", "ar": "ar-SA", "de": "de-DE", "es": "es-ES", "fr": "fr-
 SCREEN = (50, 44, 880, 1912, 110)
 INK = (27, 23, 18)
 
-# Scenes laid out at roughly 1440 px wide (the @2x size): (capture, x, y, phone width) back to front,
-# then Pip. "size" is only the layout area; the saved picture is cropped to what's drawn.
+# Section picture: (scene folder under docs/aso/screenshots/source/, scene). Saved 1440 px wide at @2x.
+SCENES_ROOT = ASO / "screenshots" / "source"
+PICTURES = {
+    "hero": ("scenes7-duo-inner-landscape", "today"),
+    "capture": ("scenes7", "capture"),
+    "definitions": ("scenes7-duo-inner-landscape", "definitions"),
+    "games": ("scenes7-duo-inner-portrait", "games"),
+    "progress": ("scenes7", "progress"),
+    "pip": ("scenes7-duo-outer", "pip"),
+    "mac": ("scenes7-mac", "pip"),
+}
+WIDTH_2X = 1440
+
+# The 6.x-era iPhone-only layouts (kept for reference; the site now uses PICTURES):
+# (capture, x, y, phone width) back to front, then Pip.
 SCENES = {
     "hero": {"size": (1440, 1640), "phones": [("01-today", 40, 40, 620), ("04-word", 560, 150, 740)],
              "duck": ("my-dictionary-duck", 1010, 1190, 420)},
@@ -109,6 +122,16 @@ def scene(store, spec):
     return out.crop((0, 0, out.width - out.width % 2, out.height - out.height % 2))
 
 
+def picture_from_scene(store, folder, name):
+    """A shared-box scene cropped to what it draws (its box is the union of a whole device set), @2x width."""
+    im = load(SCENES_ROOT / folder / store / f"{name}.png")
+    box = im.getchannel("A").point(lambda v: 255 if v > 2 else 0).getbbox()
+    im = im.crop((box[0] - MARGIN, box[1] - MARGIN, box[2] + MARGIN, box[3] + MARGIN))
+    height = round(im.height * WIDTH_2X / im.width)
+    im = im.resize((WIDTH_2X, height - height % 2), Image.LANCZOS)
+    return im
+
+
 def og(hero):
     """The 1200 × 630 share picture: the English headline beside the hero scene."""
     card = Image.new("RGB", (1200, 630), (246, 241, 231))
@@ -129,12 +152,12 @@ def main():
     langs = sys.argv[1:] or list(STORES)
     for lang in langs:
         store = STORES[lang]
-        for name, spec in SCENES.items():
-            canvas = scene(store, spec)
+        for name, (folder, scene_name) in PICTURES.items():
+            canvas = picture_from_scene(store, folder, scene_name)
             save(canvas, name, folder=None if lang == "en" else lang)
             if lang == "en" and name == "hero":
                 og(canvas)
-        print(f"{lang}: {', '.join(SCENES)} from {store}")
+        print(f"{lang}: {', '.join(PICTURES)} from {store}")
     if "en" in langs:
         duck("my-dictionary-duck", 300).save(OUT / "duck.webp", "WEBP", quality=85, method=6)
 

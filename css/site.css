@@ -178,6 +178,7 @@ h1, h2, .legal-subtitle { text-wrap: balance; }
 @media (min-width: 900px) {
   .hero { padding: 96px 0 112px; }
   .hero .wrap { grid-template-columns: 1.1fr 1fr; gap: 48px; }
+  .hero.wide .wrap { grid-template-columns: 1.1fr 1.1fr; }
 }
 
 /* Pain: the same search, three times in a week, fading */
@@ -206,6 +207,9 @@ h1, h2, .legal-subtitle { text-wrap: balance; }
 @media (min-width: 900px) {
   .feature .wrap { grid-template-columns: 1fr 1fr; gap: 80px; }
   .feature.flip .copy { order: 2; }
+  /* landscape pictures (the open iPhone Duo, the Mac) take the wider column */
+  .feature.wide .wrap { grid-template-columns: 0.8fr 1.25fr; gap: 64px; }
+  .feature.wide.flip .wrap { grid-template-columns: 1.25fr 0.8fr; }
 }
 
 /* Mac band: no picture until there are 7.0 Mac captures */

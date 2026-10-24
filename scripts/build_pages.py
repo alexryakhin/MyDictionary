@@ -27,7 +27,7 @@ LANGS = [
 ]
 # Every language has its own 7.0 captures, so its own section pictures (images/site/<lang>/).
 OWN_IMAGES = {"ar", "de", "es", "fr", "hr", "ja", "ko", "ru", "uk"}
-LOCAL_PICTURES = ("hero", "capture", "definitions", "games", "progress", "pip")
+LOCAL_PICTURES = ("hero", "capture", "definitions", "games", "progress", "pip", "mac")
 PAGES = {"index": "", "privacy-policy": "privacy-policy.html", "terms-of-use": "terms-of-use.html", "legal": "legal.html"}
 
 
@@ -144,12 +144,17 @@ def picture_folder(lang, name):
     return f"{lang}/" if own else ""
 
 
+def is_wide(size):
+    """Landscape pictures (the open iPhone Duo, the Mac) get the wider column."""
+    return size[0] > size[1] * 1.05
+
+
 def picture(lang, name, alt, size, eager=False):
     folder = picture_folder(lang, name)
     w2 = size[0] * 2
     attrs = 'fetchpriority="high"' if eager else 'loading="lazy"'
     cls = "" if eager else ' class="reveal"'
-    sizes = "(min-width: 900px) 540px, 92vw"
+    sizes = f"(min-width: 900px) {720 if is_wide(size) else 540}px, 92vw"
     src = f"/images/site/{folder}{name}"
     return (f'<img{cls} src="{src}.webp" srcset="{src}.webp {size[0]}w, {src}@2x.webp {w2}w" sizes="{sizes}" '
             f'width="{size[0]}" height="{size[1]}" alt="{html.escape(alt)}" {attrs}>')
@@ -162,17 +167,18 @@ def image_size(lang, name):
 
 
 def feature(lang, t, key, name, flip=False, bullets=3, anchor="", ground=""):
+    size = image_size(lang, name)
     items = "".join(f"\n                        <li>{html.escape(t[f'{key}_{i}'])}</li>" for i in range(1, bullets + 1))
     lst = f"\n                    <ul>{items}\n                    </ul>" if bullets else ""
     return f"""
-        <section class="section feature{' flip' if flip else ''}{f' ground-{ground}' if ground else ''}"{f' id="{anchor}"' if anchor else ''}>
+        <section class="section feature{' flip' if flip else ''}{' wide' if is_wide(size) else ''}{f' ground-{ground}' if ground else ''}"{f' id="{anchor}"' if anchor else ''}>
             <div class="wrap">
                 <div class="copy reveal">
                     <p class="eyebrow">{t[f'{key}_eyebrow']}</p>
                     <h2>{boxed(t[f'{key}_title'])}</h2>
                     <p>{html.escape(t[f'{key}_text'])}</p>{lst}
                 </div>
-                {picture(lang, name, t[f'{key}_alt'], image_size(lang, name))}
+                {picture(lang, name, t[f'{key}_alt'], size)}
             </div>
         </section>
 """
@@ -223,7 +229,7 @@ def home(lang, rtl, t):
     <meta property="og:image" content="{ORIGIN}/images/site/og.jpg">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="{ORIGIN}/images/site/og.jpg">
-    <link rel="preload" as="image" href="{hero_src}.webp" imagesrcset="{hero_src}.webp 720w, {hero_src}@2x.webp 1440w" imagesizes="(min-width: 900px) 520px, 92vw">
+    <link rel="preload" as="image" href="{hero_src}.webp" imagesrcset="{hero_src}.webp 720w, {hero_src}@2x.webp 1440w" imagesizes="(min-width: 900px) {720 if is_wide(image_size(lang, 'hero')) else 520}px, 92vw">
     <script type="application/ld+json">{json.dumps(ld_app, ensure_ascii=False)}</script>
     <script type="application/ld+json">{json.dumps(ld_faq, ensure_ascii=False)}</script>
 """
@@ -245,7 +251,7 @@ def home(lang, rtl, t):
                     </figure>""" for q, who in QUOTES)
     return (head(lang, "index", t["meta_title"], t["meta_description"], rtl, extra) + "</head>\n" + header(lang, "index", t) + f"""
     <main id="main">
-        <section class="hero">
+        <section class="hero{' wide' if is_wide(image_size(lang, 'hero')) else ''}">
             <div class="wrap">
                 <div>
                     <h1 class="display">{boxed(t['hero_title'])}</h1>
@@ -268,12 +274,15 @@ def home(lang, rtl, t):
             </div>
         </section>
 {feature(lang, t, 'capture', 'capture', anchor='features')}{feature(lang, t, 'define', 'definitions', flip=True, ground='dots')}{feature(lang, t, 'games', 'games')}{feature(lang, t, 'grow', 'progress', flip=True, bullets=0, ground='green')}{feature(lang, t, 'pip', 'pip', bullets=0, ground='night')}
-        <section class="section band ground-2" id="mac">
-            <div class="wrap reveal">
-                <p class="eyebrow">{t['mac_eyebrow']}</p>
-                <h2>{boxed(t['mac_title'])}</h2>
-                <p class="lede">{html.escape(t['mac_text'])}</p>
-                <a class="text-link" href="/docs/mcp/">{t['mac_link']}</a>
+        <section class="section feature flip{' wide' if is_wide(image_size(lang, 'mac')) else ''} ground-2" id="mac">
+            <div class="wrap">
+                <div class="copy reveal">
+                    <p class="eyebrow">{t['mac_eyebrow']}</p>
+                    <h2>{boxed(t['mac_title'])}</h2>
+                    <p>{html.escape(t['mac_text'])}</p>
+                    <a class="text-link" href="/docs/mcp/">{t['mac_link']}</a>
+                </div>
+                {picture(lang, 'mac', t['mac_alt'], image_size(lang, 'mac'))}
             </div>
         </section>
 
