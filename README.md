@@ -1,7 +1,11 @@
-# mydictionary.org
+# My Dictionary website
 
 The website for [My Dictionary](https://apps.apple.com/app/id1588418793), served by GitHub Pages from
-`main` (`CNAME` → mydictionary.org). Pushing to `main` deploys it.
+`main` at https://alexriakhin.com/MyDictionary/ (a project site under the alexriakhin.com user site;
+mydictionary.org was dropped in 2026-11). Pushing to `main` deploys it. Every page lives under
+`/MyDictionary/`: `scripts/build_pages.py` prefixes root paths, so hand-written pages must use
+`/MyDictionary/…` too. Universal-link files (`apple-app-site-association`) must sit at the domain
+root, so they live in the `alexryakhin.github.io` repo, not here.
 
 It lives as the `MyDictionaryWebsite/` submodule of the app repo: commit here first, then commit the
 updated submodule pointer in the app repo.

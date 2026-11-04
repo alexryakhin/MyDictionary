@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate every page of mydictionary.org in all site languages.
+"""Generate every page of the My Dictionary website in all site languages.
 
 Strings live in i18n/<lang>.json (English is the source; keep the same keys everywhere), legal
 page bodies in i18n/legal/<lang>/<page>.html. Edit those, never the generated HTML.
@@ -17,7 +17,10 @@ from pathlib import Path
 SITE = Path(__file__).resolve().parent.parent
 I18N = SITE / "i18n"
 APP = "https://apps.apple.com/app/id1588418793"
-ORIGIN = "https://www.mydictionary.org"  # GitHub Pages serves www; the apex redirects here
+# GitHub Pages project site of alexryakhin/MyDictionary under the alexriakhin.com user site
+# (mydictionary.org was dropped in 2026-11). Pages live under BASE, so root paths get it prefixed.
+ORIGIN = "https://alexriakhin.com/MyDictionary"
+BASE = "/MyDictionary"
 
 # code, name in its own language, right-to-left
 LANGS = [
@@ -34,6 +37,11 @@ PAGES = {"index": "", "privacy-policy": "privacy-policy.html", "terms-of-use": "
 def url(lang, page):
     prefix = "" if lang == "en" else f"/{lang}"
     return f"{prefix}/{PAGES[page]}"
+
+
+def rooted(page_html):
+    """Prefix root-relative links ("/css/…", "/de/") with BASE; leaves "//host" and BASE links alone."""
+    return re.sub(r'((?:href|src)=")/(?!/|MyDictionary/)', rf"\1{BASE}/", page_html)
 
 
 def boxed(text):
@@ -113,7 +121,7 @@ def footer(lang, t):
         <div class="wrap">
             <span>© 2026 My Dictionary</span>
             <nav aria-label="Footer">
-                <a href="mailto:hello@mydictionary.org">{t['footer_support']}</a>
+                <a href="mailto:hello@alexriakhin.com">{t['footer_support']}</a>
                 <a href="{url(lang, 'privacy-policy')}">{t['footer_privacy']}</a>
                 <a href="{url(lang, 'terms-of-use')}">{t['footer_terms']}</a>
                 <a href="{url(lang, 'legal')}">{t['footer_legal']}</a>
@@ -344,9 +352,9 @@ def main():
             print(f"{lang}: {len(missing)} strings fall back to English: {sorted(missing)[:5]}")
         folder = SITE if lang == "en" else SITE / lang
         folder.mkdir(exist_ok=True)
-        (folder / "index.html").write_text(home(lang, rtl, t))
+        (folder / "index.html").write_text(rooted(home(lang, rtl, t)))
         for page in ("privacy-policy", "terms-of-use", "legal"):
-            (folder / f"{page}.html").write_text(legal(lang, rtl, t, page, meta))
+            (folder / f"{page}.html").write_text(rooted(legal(lang, rtl, t, page, meta)))
     urls = [url(code, p) for code, _, _ in LANGS for p in PAGES] + ["/docs/mcp/"]
     (SITE / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                       + "".join(f"  <url><loc>{ORIGIN}{u}</loc><lastmod>2026-10-01</lastmod></url>\n" for u in urls)
