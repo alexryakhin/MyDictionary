@@ -40,8 +40,11 @@ def url(lang, page):
 
 
 def rooted(page_html):
-    """Prefix root-relative links ("/css/…", "/de/") with BASE; leaves "//host" and BASE links alone."""
-    return re.sub(r'((?:href|src)=")/(?!/|MyDictionary/)', rf"\1{BASE}/", page_html)
+    """Prefix root-relative links ("/css/…", "/de/") with BASE; leaves "//host" and BASE links alone.
+    srcset lists every candidate ("/a.webp 720w, /a@2x.webp 1440w"), so each one is prefixed."""
+    page_html = re.sub(r'((?:href|src)=")/(?!/|MyDictionary/)', rf"\1{BASE}/", page_html)
+    return re.sub(r'(srcset=")([^"]*)"', lambda m: m.group(1) + re.sub(
+        r'(^|,\s*)/(?!/|MyDictionary/)', rf"\1{BASE}/", m.group(2)) + '"', page_html)
 
 
 def boxed(text):
